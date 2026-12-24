@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>保温节点识图助手</title>
+<style>
+body{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;margin:0;background:#f6f7f9;color:#1c1e21}
+header{padding:20px 24px;background:#fff;border-bottom:1px solid #e3e6ea}
+h1{margin:0;font-size:22px} p.sub{margin:6px 0 0;color:#5b6470}
+main{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:16px 24px;max-width:1200px;margin:auto}
+@media(max-width:800px){main{grid-template-columns:1fr}}
+.card{background:#fff;border:1px solid #e3e6ea;border-radius:12px;padding:16px}
+img#preview{max-width:100%;border-radius:8px;display:none}
+button{background:#111;color:#fff;border:0;border-radius:8px;padding:10px 16px;cursor:pointer}
+input[type=text],input[type=password]{width:100%;padding:9px;border:1px solid #ccd2da;border-radius:8px;box-sizing:border-box;margin:6px 0 12px}
+li{margin:6px 0} .tag{display:inline-block;background:#eef2ff;color:#2b3a8f;border-radius:6px;padding:1px 7px;font-size:12px;margin-right:6px}
+#result{white-space:pre-wrap;line-height:1.7}
+</style>
+</head>
+<body>
+<header>
+<h1>保温节点识图助手</h1>
+<p class="sub">先认引线落点，再下结论。上传外墙保温节点截图，逐项核对构件位置与保温层连续性。</p>
+</header>
+<main>
+<section class="card">
+<h2>1. 上传节点截图</h2>
+<input type="file" id="file" accept="image/*">
+<img id="preview" alt="节点截图预览">
+<h2>2. 选择节点类型</h2>
+<select id="nodeType">
+<option value="window-head">窗顶 XT 线条节点</option>
+<option value="bay-window">飘窗节点</option>
+<option value="parapet">女儿墙 / 屋面交接</option>
+<option value="sill">窗台上阳角</option>
+</select>
+<h2>3. Grok API（可选）</h2>
+<label>API Key（只保存在你的浏览器）</label>
+<input type="password" id="apiKey" placeholder="xai-...">
+<button id="analyze">开始识图讲解</button>
+</section>
+<section class="card">
+<h2>讲解结果</h2>
+<div id="result">尚未分析。没有 API Key 时会使用内置知识卡演示。</div>
+</section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
